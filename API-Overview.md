@@ -358,3 +358,202 @@ content = response.content
     "error": "Target file path already exists. Use /modify to edit a file or check the filename."
 }
 ```
+
+### 5. Create Directory Endpoint
+
+**Description:**
+
+This endpoint is where you create a directory on the server to store files. This directory is not a traditional file system, but an emulated one using databases.
+
+**Endpoint:**
+
+```
+POST /create-dir
+```
+
+**Parameters:**
+
+- `dir-path`: Directory path to create.
+ 
+**Example Request:**
+
+```python
+import requests
+
+url = "http://localhost:$SYNCSERVER_PORT/create-dir"
+headers = {
+    "syncServer-Username": "YOUR-USERNAME",
+    "syncServer-Token": "YOUR-PASSWORD"
+}
+data = {
+    "dir-path": "/remote-dir"
+}
+
+response = requests.post(url, headers=headers, data=data)
+```
+
+**Error Codes and Meaning:**
+
+- **MISSING_DIRPATH:** No directory path provided to create.
+  - **Meaning:** The server did not get the dir path parameter. Please check if the parameter is `dir-path`.
+
+- **INVALID_CONTENT:** The directory name is not a proper data type.
+  - **Meaning:** The server does not accept any directory name type other than binary or string.
+
+- **DIR_EXISTS:** The directory path already exists.
+  - **Meaning:** The directory was found and already exists, so the server does not continue writing. `/remove-dir` can be used to remove directories and all the files within it.
+
+- **MISSING_PATH:** The target path is missing.
+  - **Meaning:** This means that no directory path was actually provided. (i.e an empty string.)
+
+- **INVALID_DIR_PATH:** The directory path is malformed or invalid.
+  - **Meaning:** The directory path could have characters before the first forward slash (like `chars/dir1`) and is treated as malformed.
+
+
+**Example Responses:**
+
+- **Successful Request:**
+```json
+{"success": true}
+```
+
+- **Failed Request:**
+```json
+{
+    "error": "Directory path is malformed or invalid",
+    "ecode": "INVALID_DIR_PATH"
+}
+```
+
+### 6. Remove Directory Endpoint
+
+**Description:**
+
+This endpoint is where you delete a directory and the files within it.
+
+**Endpoint:**
+
+```
+POST /remove-dir
+```
+
+**Parameters:**
+
+- `dir-path`: Directory path to delete.
+ 
+**Example Request:**
+
+```python
+import requests
+
+url = "http://localhost:$SYNCSERVER_PORT/remove-dir"
+headers = {
+    "syncServer-Username": "YOUR-USERNAME",
+    "syncServer-Token": "YOUR-PASSWORD"
+}
+data = {
+    "dir-path": "/remote-dir"
+}
+
+response = requests.post(url, headers=headers, data=data)
+```
+
+**Error Codes and Meaning:**
+
+- **MISSING_DIRPATH:** No directory path provided to create.
+  - **Meaning:** The server did not get the dir path parameter. Please check if the parameter is `dir-path`.
+
+- **INVALID_CONTENT:** The directory name is not a proper data type.
+  - **Meaning:** The server does not accept any directory name type other than binary or string.
+
+- **NO_DIR_EXISTS:** The directory path does not exist.
+  - **Meaning:** The directory wasn't found, so the server does not continue writing. `/create-dir` can be used to create directories.
+
+- **ROOT_DIR:** Attempted to delete the root directory.
+  - **Meaning:** This means that you attempted to set `dir-path` to `/`, which is a safeguard to prevent recursively deleting everything that your user account owns.
+
+- **INVALID_DIR_PATH:** The directory path is malformed or invalid.
+  - **Meaning:** The directory path could have characters before the first forward slash (like `chars/dir1`) and is treated as malformed.
+
+
+**Example Responses:**
+
+- **Successful Request:**
+```json
+{"success": true}
+```
+
+- **Failed Request:**
+```json
+{
+    "error": "Cannot delete root directory",
+    "ecode": "ROOT_DIR"
+}
+```
+
+### 7. List Directory Endpoint
+
+**Description:**
+
+This endpoint is where you list an existing directory on the server. This will show all the filenames that are in that directory.
+
+**Endpoint:**
+
+```
+POST /list-dir
+```
+
+**Parameters:**
+
+- `dir-path`: Directory path to list.
+ 
+**Example Request:**
+
+```python
+import requests
+
+url = "http://localhost:$SYNCSERVER_PORT/list-dir"
+headers = {
+    "syncServer-Username": "YOUR-USERNAME",
+    "syncServer-Token": "YOUR-PASSWORD"
+}
+data = {
+    "dir-path": "/remote-dir"
+}
+
+response = requests.post(url, headers=headers, data=data)
+json_path = response.content
+```
+
+**Error Codes and Meaning:**
+
+- **MISSING_DIRPATH:** No directory path provided to create.
+  - **Meaning:** The server did not get the dir path parameter. Please check if the parameter is `dir-path`.
+
+- **INVALID_CONTENT:** The directory name is not a proper data type.
+  - **Meaning:** The server does not accept any directory name type other than binary or string.
+
+- **DIR_EXISTS:** The directory path already exists.
+  - **Meaning:** The directory was found and already exists, so the server does not continue writing. `/remove-dir` can be used to remove directories and all the files within it.
+
+- **INVALID_DIR_PATH:** The directory path is malformed or invalid.
+  - **Meaning:** The directory path could have characters before the first forward slash (like `chars/dir1`) and is treated as malformed.
+
+
+**Example Responses:**
+
+- **Successful Request:**
+```json
+{
+    "success": true
+    "dir-listing": "['file1', 'file2']"
+}
+```
+
+- **Failed Request:**
+```json
+{
+    "error": "Directory path is malformed or invalid",
+    "ecode": "INVALID_DIR_PATH"
+}
+```
