@@ -60,6 +60,7 @@ This verifies the hash of the user with their password.
 - **token** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The password to verify.
 
 **Returns:**
+
 - `0` - If user creation is successful.
 - `USER_EXISTS` - If the user exists in the database.
 
@@ -157,6 +158,7 @@ This modifies an existing file in the database by reading the file stream in chu
 - **username** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The name of the user.
 - **token** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The password to verify.
 - **file_path** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The full path of the file to delete.
+
 **Returns:**
 
 - `0` - If the file is successfully removed from the database.
