@@ -37,7 +37,7 @@ This writes to the database's config table, and modifies `config_vars` to reflec
 
 A recovery key is then wrote to `syncServer-recoveryKey.key` in the form of a hex token, which can be used to decrypt the config variable `syncServer-recoveryKey`, which houses the original encryption key, encrypted by the recovery key.
 
-> `verify_user(username, token)`
+> `verify_user(username, token)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L289)
 
 **Parameters:**
 
@@ -52,7 +52,7 @@ A recovery key is then wrote to `syncServer-recoveryKey.key` in the form of a he
 
 This verifies the hash of the user with their password.
 
-> `add_user(username, token)`
+> `add_user(username, token)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L333)
 
 **Parameters:**
 
@@ -65,7 +65,7 @@ This verifies the hash of the user with their password.
 
 This function will create a new user account with the provided username and token, and create the root directory for the user.
 
-> `remove_user(username, token)`
+> `remove_user(username, token)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L378)
 
 - **username** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The name of the user.
 - **token** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The password to verify.
@@ -80,7 +80,7 @@ This function will create a new user account with the provided username and toke
 
 This deletes the user's account, files and directory structure.
 
-> `dir_checker(file_path, user_id)`
+> `dir_checker(file_path, user_id)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L427)
 
 **Parameters:**
 
@@ -100,7 +100,7 @@ This deletes the user's account, files and directory structure.
 
 This checks the provided file path and sees if the underlying directory exists. (A Unix path-like)
 
-> `add_file(username, token, file_path, file_stream, chunk_size)`
+> `add_file(username, token, file_path, file_stream, chunk_size)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L482)
 
 **Parameters:**
 
@@ -125,7 +125,7 @@ This checks the provided file path and sees if the underlying directory exists. 
 
 This adds a file into the database by reading the file stream in chunks. If encryption is enabled, then the data will be encrypted first before being stored in the database. This uses `sqlite3`'s `||` operator for chunk writing.
 
-> `modify_file(username, token, file_path, file_stream, chunk_size)`
+> `modify_file(username, token, file_path, file_stream, chunk_size)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L608)
 
 **Parameters:**
 
@@ -150,7 +150,7 @@ This adds a file into the database by reading the file stream in chunks. If encr
 
 This modifies an existing file in the database by reading the file stream in chunks. If encryption is enabled, then the data will be encrypted first before being stored in the database. This uses `sqlite3`'s `||` operator for chunk writing.
 
-> `remove_file(username, token, file_path)`
+> `remove_file(username, token, file_path)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L735)
 
 **Parameters:**
 
@@ -171,7 +171,7 @@ This modifies an existing file in the database by reading the file stream in chu
 
 This removes a file and the associated metadata from the user and from the database.
 
-> `read_file(username, token, file_path)`
+> `read_file(username, token, file_path)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L806)
 
 **Parameters:**
 
@@ -195,7 +195,7 @@ This removes a file and the associated metadata from the user and from the datab
 This reads a file from the database in chunks and returns a generator. If the file is encrypted, then it will set the chunk size to be the same chunk size used when it was last created/modified.
 
 
-> `make_dir(username, token, dir_path)`
+> `make_dir(username, token, dir_path)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L918)
 
 **Parameters:**
 
@@ -218,7 +218,7 @@ This reads a file from the database in chunks and returns a generator. If the fi
 
 This creates a directory with the specified name and path for the user.
 
-> `make_dir(username, token, dir_path)`
+> `remove_dir(username, token, dir_path)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L1005)
 
 **Parameters:**
 
@@ -241,7 +241,7 @@ This creates a directory with the specified name and path for the user.
 
 This will remove a directory and all the files within it. Attempting to remove the root directory will be stopped.
 
-> `list_dir(username, token, dir_path)`
+> `list_dir(username, token, dir_path)` [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/server/_db.py#L1088)
 
 **Parameters:**
 
