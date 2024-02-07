@@ -90,8 +90,8 @@ This deletes the user's account, files and directory structure.
 
 **Returns:**
 
-- `tuple[str]:` If the directory exists, returns a tuple containing the directory ID.
-- `NO_USER`: If the specified user ID is not found in the database.
+- `tuple[str]` - If the directory exists, returns a tuple containing the directory ID.
+- `NO_USER` - If the specified user ID is not found in the database.
 
 
 **Raises:**
