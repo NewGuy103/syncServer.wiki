@@ -8,7 +8,7 @@ This interface uses `requests` to send a POST request to the `syncserver.server`
 class FileInterface(server_url, username, password) [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/client/interface.py#L8)
 ---
 
-Provides an interface for interacting with the server's REST API.
+Provides an interface for interacting with the files in the server with the REST API.
 
 ```python
 from syncserver.client import FileInterface
@@ -66,7 +66,7 @@ This sends a POST request to the server with the specified endpoint. If the serv
 **Parameters:**
 
 - **remote_path** ([bytes](https://docs.python.org/3/library/functions.html#bytes) | [str](https://docs.python.org/3/library/functions.html#str)) - Remote path of the file to be read.
-- **endpoint** ([_str_](https://docs.python.org/3/library/functions.html#str)) - API endpoint for reading. Default is "/read".
+- **endpoint** ([_str_](https://docs.python.org/3/library/functions.html#str)) - API endpoint for reading. Default is `/read`.
 
 **Returns:**
 
@@ -79,3 +79,73 @@ This sends a POST request to the server with the specified endpoint. If the serv
 
 This will read a file from the server and return the content directly. If the server has a different endpoint, you can specify it with the `endpoint` parameter.
 
+---
+class DirInterface(server_url, username, password) [[source]](https://github.com/NewGuy103/syncServer/blob/dbbe2ec93468baefaaa6d7dcabdb1f09df4fb340/client/interface.py#L187)
+---
+
+Provides an interface for interacting with the directories in the server with the REST API.
+
+```python
+from syncserver.client import DirInterface
+file_client = FileInterface(server_url="http://localhost:5000", username="user", password="pass")
+```
+
+**Parameters:**
+
+- **server_url** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The URL to the server.
+- **username** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The name of the user.
+- **password** ([_str_](https://docs.python.org/3/library/functions.html#str)) - The password of the user.
+
+> `create(dir_path, endpoint)`
+
+**Parameters:**
+
+- **dir_path** ([bytes](https://docs.python.org/3/library/functions.html#bytes) | [str](https://docs.python.org/3/library/functions.html#str)) - Directory path to create.
+- **endpoint** ([_str_](https://docs.python.org/3/library/functions.html#str)) - API endpoint for directory creation. Default is `/read`.
+
+**Returns:**
+
+- `0` - If the directory is created successfully, returns 0.
+- `dict` - If the directory fails to be created on the server, return the JSON response as a dictionary.
+
+**Raises:**
+
+- [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError): If directory path is not bytes or str.
+
+This will make a directory on the server. If the server has a different endpoint, you can specify it with the `endpoint` parameter.
+
+> `delete(dir_path, endpoint)`
+
+**Parameters:**
+
+- **dir_path** ([bytes](https://docs.python.org/3/library/functions.html#bytes) | [str](https://docs.python.org/3/library/functions.html#str)) - Directory path to delete.
+- **endpoint** ([_str_](https://docs.python.org/3/library/functions.html#str)) - API endpoint for directory deletion. Default is `/read`.
+
+**Returns:**
+
+- `0` - If the directory is deleted successfully, returns 0.
+- `dict` - If the directory fails to be deleted on the server, return the JSON response as a dictionary.
+
+**Raises:**
+
+- [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError): If directory path is not bytes or str.
+
+This will remove a directory and the files in it. If the server has a different endpoint, you can specify it with the `endpoint` parameter.
+
+> `list_dir(dir_path, endpoint)`
+
+**Parameters:**
+
+- **dir_path** ([bytes](https://docs.python.org/3/library/functions.html#bytes) | [str](https://docs.python.org/3/library/functions.html#str)) - Directory path to list.
+- **endpoint** ([_str_](https://docs.python.org/3/library/functions.html#str)) - API endpoint for directory listing. Default is `/read`.
+
+**Returns:**
+
+- `list` - if the directory is listed successfully, return the list containing the file names inside the directory. See [API Overview](https://github.com/NewGuy103/syncServer/wiki/API-Overview) for more information.
+- `dict` - If the directory fails to be deleted on the server, return the JSON response as a dictionary.
+
+**Raises:**
+
+- [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError): If directory path is not bytes or str.
+
+This will remove a directory and the files in it. If the server has a different endpoint, you can specify it with the `endpoint` parameter.
